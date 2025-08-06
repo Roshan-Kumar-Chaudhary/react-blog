@@ -14,17 +14,28 @@ function App() {
 
   return (
     <div>
-      <NavBar />
+      {/* <NavBar /> */}
+
+
       <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/about" element={<About />} />
-        <Route path="/contact" element={<Contact />} />
-        <Route path="/login" element={<Login />} />
-        
+
+        <Route element={<NavBar />}>
+          <Route path="/" element={<Home />} />
+          <Route path="/about" element={<About />} />
+          <Route path="/contact" element={<Contact />} />
+
+          {/* below is the route prefixes */}
+          <Route path="user">
+            <Route path="/user/login" element={<Login />} />
+
+          </Route>
+        </Route>
+
+
         <Route path="/college" element={<CollegePage />}>
-        <Route path="student" element={<StudentPage />} /> 
-        <Route path="department" element={<CollegeDepartmentPage />} /> 
-        <Route path="collegedetails" element={<CollegeDetailPage />} /> 
+          <Route index element={<StudentPage />} />
+          <Route path="department" element={<CollegeDepartmentPage />} />
+          <Route path="collegedetails" element={<CollegeDetailPage />} />
 
 
         </Route>
