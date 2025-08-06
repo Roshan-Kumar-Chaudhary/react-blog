@@ -9,6 +9,8 @@ import StudentPage from "./CollegePageStudent";
 import CollegePage from "./CollegePage";
 import CollegeDepartmentPage from "./CollegePageDepartment";
 import CollegeDetailPage from "./CollegePageDetails";
+import UserList from "./UserList";
+import UserDetail from "./UserDetail";
 
 function App() {
 
@@ -24,9 +26,13 @@ function App() {
           <Route path="/about" element={<About />} />
           <Route path="/contact" element={<Contact />} />
 
+          <Route path="/users" element={<UserList />} />
+          <Route path="/users/:id" element={<UserDetail />}/>
+
+
           {/* below is the route prefixes */}
-          <Route path="user">
-            <Route path="/user/login" element={<Login />} />
+          <Route path="np/user">
+            <Route path="np/user/login" element={<Login />} />
 
           </Route>
         </Route>
