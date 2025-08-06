@@ -3,6 +3,7 @@ import { Link, useParams } from "react-router"
 export default function UserDetail(){
 
     const paramData= useParams();
+    console.log(paramData.id);
     return(
         <div style={{ margin:"20px" }}>
         <h1>User Detail Page</h1>
