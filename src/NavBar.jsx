@@ -1,4 +1,4 @@
-import { Link } from "react-router"
+import { NavLink } from "react-router"
 import './css/header.css'
 import { Outlet } from "react-router"
 
@@ -9,28 +9,31 @@ const NavBar = () => {
             <div className="header">
 
                 <div>
-                    <Link className="link" to="/"><h2>Logo</h2></Link>
+                    <NavLink className="link" to="/"><h2>Logo</h2></NavLink>
 
                 </div>
                 <div>
                     <ul>
                         <li>
-                            <Link className="link" to="/">Home</Link>
+                            <NavLink className="link" to="/">Home</NavLink>
                         </li>
                         <li>
-                            <Link className="link" to="/about">About</Link>
+                            <NavLink className={({isActive})=> isActive?'custom-active':'link'} to="/about">About</NavLink>
                         </li>
                         <li>
-                            <Link className="link" to="/contact">Contact</Link>
+                            <NavLink className="link" to="/contact">Contact</NavLink>
                         </li>
                         <li>
-                            <Link className="link" to="/college">College</Link>
+                            <NavLink className="link" to="/college">College</NavLink>
                         </li>
                         <li>
-                            <Link className="link" to="/users">Users</Link>
+                            <NavLink className="link" to="/users">Users</NavLink>
                         </li>
                         <li>
-                            <Link className="link" to="np/user/login">Login</Link>
+                            <NavLink className="link" to="/users/list">Lists</NavLink>
+                        </li>
+                        <li>
+                            <NavLink className="link" to="/np/user/login">Login</NavLink>
                         </li>
                     </ul>
 

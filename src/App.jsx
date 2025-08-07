@@ -11,8 +11,30 @@ import CollegeDepartmentPage from "./CollegePageDepartment";
 import CollegeDetailPage from "./CollegePageDetails";
 import UserList from "./UserList";
 import UserDetail from "./UserDetail";
+import { useEffect, useState } from "react";
 
 function App() {
+
+  const [usersData, setUsersData]=useState([])
+  useEffect(()=>{
+
+    getUserData();
+
+  },[])
+
+
+   async function getUserData(){
+    const url ="https://dummyjson.com/users";
+    let response = await fetch(url);
+    response = await response.json();
+    setUsersData(response.users)
+    // console.log(response);
+    
+
+  }
+
+  console.log(usersData);
+  
 
   return (
     <div>
@@ -26,14 +48,15 @@ function App() {
           <Route path="/about" element={<About />} />
           <Route path="/contact" element={<Contact />} />
 
-          <Route path="/users" element={<UserList />} />
-          <Route path="/users/:id" element={<UserDetail />}/>
+          {/* <Route path="/users" element={<UserList />} /> */}
+          {/* now below route is the optional route */}
+          <Route path="/users/list?" element={<UserList usersData={usersData} />} />
+          <Route path="/users/:id/:name?" element={<UserDetail />} />
 
 
           {/* below is the route prefixes */}
           <Route path="np/user">
-            <Route path="np/user/login" element={<Login />} />
-
+            <Route path="login" element={<Login />} />
           </Route>
         </Route>
 
